@@ -1,6 +1,6 @@
 # chainbot: a Go exploit bot with its configuration published on Ethereum
 
-*[@its_pickle_rickk](https://infosec.exchange/@its_pickle_rickk) · Phoenix A honeypot project · captured 2026-12-24 and 2026-12-27 · published 2026-12-28 · revision 3 (2026-12-28), see [CHANGELOG.md](CHANGELOG.md)*
+*[@its_pickle_rickk](https://infosec.exchange/@its_pickle_rickk) · Phoenix A honeypot project · captured 2026-12-24 and 2026-12-27 · published 2026-12-28 · revision 4 (2026-12-28), see [CHANGELOG.md](CHANGELOG.md)*
 
 chainbot is a Linux program written in Go. One file is the bot, the control server, the operator's web panel and the operator's command-line tool. My honeypots captured two builds three days apart, from two servers. The first has 28 exploit modules, for 23 products. The second has 301. Each polls its own smart contract on Ethereum for a signed configuration. When I read the two contracts, on 27 and 28 December 2026, both were publishing one.
 
@@ -64,7 +64,7 @@ Both have the Go module path `chainbot/internal/` and run in four ways:
 - **Web panel.** Routes under `/api/panel/` for login, statistics, command history, configuration and sending commands. The page title is `chainbot panel`. Shodan's crawl of port 80 on the first server recorded that title on 25 December 2026. *(scan)*
 - **Command-line tool.** Subcommands named for generating a key, deploying the contract and publishing to it.
 
-The server generates a download script per request, each with its own tag, and serves the bot at `/api/bin`. The handler behind that path reads a bot file from the server's storage and sends it with its SHA-256 in a response header. In the second file the handler picks the file by processor architecture. The server does not hand out its own running program: the only code that looks up the running file's path is on the bot side, where the bot installs and updates itself.
+The server generates a download script per request, each with its own tag, and serves the bot at `/api/bin`. The handler behind that path reads a bot file from the server's storage and sends it with its SHA-256 in a response header. In the second file the handler picks the file by processor architecture. The server does not hand out its own running program: in both files the only code that looks up the running file's path is on the bot side, where the bot installs and updates itself. So the build a server runs need not be the build it hands out.
 
 The script captured on 27 December starts the bot with a tag, the server's own URL and a role *(sensor)*:
 
@@ -215,7 +215,7 @@ First server: `138.124.79[.]202`, announced by AS209207. Second server: `85.193.
 
 **Network** *(static, sensor)*
 
-- HTTP GET `/api/bin`, and script paths of the form `/d/cb` followed by ten hexadecimal characters.
+- HTTP GET `/api/bin`, on 27 December also as `/api/bin?arch=x86_64`, and script paths of the form `/d/cb` followed by ten hexadecimal characters. The handler's code sets an `X-SHA256` header on the response (from the code; not observed).
 - A page titled `chainbot panel`.
 - An MCP `initialize` request whose `clientInfo` name is `chainbot`.
 - A server process making Ethereum JSON-RPC `eth_call` requests to public gateways. Both files list `eth.merkle.io`, `1rpc.io/eth`, `cloudflare-eth.com`, `eth.drpc.org`, `eth.llamarpc.com`, `eth.meowrpc.com`, `rpc.ankr.com/eth` and `ethereum-rpc.publicnode.com`. These are legitimate services; the signal is a web or application server that has no reason to call them.
@@ -296,7 +296,7 @@ chainbot follows Smargaft's pattern, a bot reading a contract through public gat
 
 - My honeypots' automated fetcher downloaded the download scripts and the bot from the first control server on 24 and 25 December 2026, and from the second on 27 December. Nothing else of mine contacted either: no panel login and no bot connection. The panel title is from a third party's crawl.
 - On 27 and 28 December 2026 I read the state of four addresses on the public Ethereum chain through a public gateway: account code, transaction count, balance, each contract's `latest()` and `owner()` functions, and the block times of some of the owners' transactions. Nothing was written, and no transaction was decoded.
-- Neither file was run. Sections 2, 3, 5 and 6 are function names and text, plus, in the first file, a disassembly of the function that builds the default configuration and cross-references from strings and calls to the functions that use them.
+- Neither file was run. Sections 2, 3, 5 and 6 are function names and text, plus a disassembly of the function that builds the first file's default configuration, cross-references from strings to the functions that use them in the first file, and a trace of the download handler and of every call that looks up the running file's path in both files.
 - One architecture.
 - Exact counts, times and per-request script tags are omitted.
 - Web searches found no report of this malware: on 26 December 2026 for the family name, the first file's hash, the first server's address and the contract name, and on 28 December for the second file's hash, the second server's address and the four chain addresses. I did not check sample-sharing services.
