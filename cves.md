@@ -70,7 +70,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2024-1709 | ConnectWise ScreenConnect | 2024-02-21 | yes | no |
 | CVE-2024-3400 | Palo Alto Networks PAN-OS | 2024-04-12 | yes | yes |
 | CVE-2024-10441 | Synology DiskStation Manager (DSM) | 2025-03-19 | no | no |
-| CVE-2024-11734 | Org.keycloak:keycloak-quarkus-server: denial of service in keycloak server via security he | 2025-01-14 | no | no |
+| CVE-2024-11734 | Keycloak (org.keycloak:keycloak-quarkus-server) | 2025-01-14 | no | no |
 | CVE-2024-21591 | Juniper Networks Junos OS | 2024-01-12 | no | no |
 | CVE-2024-21887 | Ivanti ICS | 2024-01-12 | yes | no |
 | CVE-2024-23302 | not given in the record | 2024-02-28 | no | no |
@@ -78,7 +78,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2024-25600 | Codeer Limited Bricks Builder | 2024-06-04 | no | no |
 | CVE-2024-27198 | JetBrains TeamCity | 2024-03-04 | yes | yes |
 | CVE-2024-32019 | netdata netdata | 2024-04-12 | no | no |
-| CVE-2024-33511 | Hewlett Packard Enterprise (HPE) Aruba Mobility Conductor (formerly Mobility Master); Arub | 2024-05-01 | no | no |
+| CVE-2024-33511 | Hewlett Packard Enterprise Aruba Mobility Conductor, Mobility Controllers, WLAN and SD-WAN Gateways | 2024-05-01 | no | no |
 | CVE-2024-36694 | not given in the record | 2024-12-18 | no | no |
 | CVE-2024-41713 | not given in the record | 2024-10-21 | yes | yes |
 | CVE-2024-42365 | asterisk asterisk | 2024-08-08 | no | no |
@@ -120,7 +120,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2025-71281 | XenForo XenForo | 2026-04-01 | no | no |
 | CVE-2026-1281 | Ivanti Endpoint Manager Mobile | 2026-01-29 | no | yes |
 | CVE-2026-4404 | Harbor Harbor | 2026-03-23 | no | no |
-| CVE-2026-4631 | Cockpit: cockpit: unauthenticated remote code execution due to ssh command-line argument i | 2026-04-07 | no | no |
+| CVE-2026-4631 | Cockpit | 2026-04-07 | no | no |
 | CVE-2026-9198 | IBM Langflow OSS | 2026-07-17 | yes | yes |
 | CVE-2026-9254 | TP-Link Systems Inc. Archer BE800 V1 | 2026-08-24 | no | no |
 | CVE-2026-10520 | ivanti Sentry | 2026-06-09 | no | yes |

@@ -204,7 +204,13 @@ First server: `138.124.79[.]202`, announced by AS209207. Second server: `85.193.
 | | Running as root | Not root |
 |---|---|---|
 | Service | `/etc/systemd/system/cbd.service` | a `systemctl --user` unit |
-| Scheduled start | `/etc/cron.d/cbd` | a crontab line: `@reboot <path> run --state <dir> >/dev/null 2>&1 \|\| true` |
+| Scheduled start | `/etc/cron.d/cbd` | a crontab `@reboot` line, shown below |
+
+The crontab line used when not root:
+
+```
+@reboot <path> run --state <dir> >/dev/null 2>&1 || true
+```
 
 Other paths: `/usr/local/lib/chainbot/cbd` (the installed binary), `/var/lib/chainbot` (state, with `state.json`, `bootstrap.json` and `config.json.gz`), and `/opt/chainbot/`. The service and cron entries are from the first file. The second has the same `@reboot` line and the `/opt/chainbot` and `/var/lib/chainbot` paths. The bot looks up its own public address at `https://api.ipify.org`.
 
