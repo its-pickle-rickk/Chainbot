@@ -1,6 +1,6 @@
 # chainbot: a Go exploit bot with its configuration published on Ethereum
 
-*[@its_pickle_rickk](https://infosec.exchange/@its_pickle_rickk) · Phoenix A honeypot project · captured 2026-12-24 and 2026-12-27 · published 2026-12-28 · revision 4 (2026-12-28), see [CHANGELOG.md](CHANGELOG.md)*
+*[@its_pickle_rickk](https://infosec.exchange/@its_pickle_rickk) · Phoenix A honeypot project · captured 2026-12-24 and 2026-12-27 · published 2026-12-28 · revision 5 (2026-12-28), see [CHANGELOG.md](CHANGELOG.md)*
 
 chainbot is a Linux program written in Go. One file is the bot, the control server, the operator's web panel and the operator's command-line tool. My honeypots captured two builds three days apart, from two servers. The first has 28 exploit modules, for 23 products. The second has 301. Each polls its own smart contract on Ethereum for a signed configuration. When I read the two contracts, on 27 and 28 December 2026, both were publishing one.
 
@@ -15,7 +15,7 @@ Evidence labels: *(sensor)* what my honeypots recorded; *(static)* function name
 - **The control server moved.** The first server stopped delivering to my honeypots on 25 December. On 27 December exploit requests named a second server, and both contracts listed the second server and not the first. If only its owner can change the second contract, the second server was in its configuration by 25 December, two days before my honeypots first saw it (section 4). I did not observe how machines already running the bot learned the new address. *(sensor, chain)*
 - **The identifiers are recent.** 263 of the second file's 269 identifiers have a published CVE record. 155 are from 2026, and the newest record was published on 23 December 2026, four days before I captured the file. *(static, public)*
 - **Taking control servers from a blockchain is not new.** It has been reported since 2019, and with smart contracts since 2024 (section 8). *(public)*
-- **I found no public report of this malware.** Web searches on 26 and 28 December 2026 for its name, files, servers and contracts found none. I did not check sample-sharing services. *(public)*
+- **Others reported it before I did.** By 25 December 2026 two researchers had posted about chainbot on X: [@suyog41](https://x.com/suyog41) with its name, two file hashes and the first server's address, and [@CtrlAlt8080](https://x.com/CtrlAlt8080) with a trace of the money that funded its wallet. My web searches missed both, and this report said until revision 5 that I had found no public report. Section 8. *(public)*
 
 ## 1. How it reached me *(sensor)*
 
@@ -290,6 +290,29 @@ rule chainbot_go_multicall
 | 2025 | Google Threat Intelligence, [DPRK Adopts EtherHiding](https://cloud.google.com/blog/topics/threat-intelligence/dprk-adopts-etherhiding) | Payloads in contracts on Ethereum and BNB Smart Chain |
 | 2026 | Qrator Research Lab, [Exploring Aeternum C2](https://qrator.net/blog/details/Exploring-Aeternum-C2/) (February), and Unit 42, [Aeternum](https://unit42.paloaltonetworks.com/aeternum-blockchain-c2-analysis/) (August) | Commands or a control domain from a Polygon contract read through public gateways; updates restricted to an admin |
 
+### Earlier reports of chainbot itself
+
+Two public posts about this malware predate this report. I learned of them on 28 December 2026, after publishing, and read both that day. The links go to the authors' profiles; X shows posts only to a signed-in reader.
+
+**[@suyog41](https://x.com/suyog41) (Yogesh Londhe), posted by 25 December 2026.**
+
+- The post uses the same family name, "Chainbot", and gives the first server's address as its control server.
+- It gives two MD5 values: `431230a422d053b701fb60cb2e5f7e3c`, labelled "downloader", and `601feb359b69f14505f20bc397f7d376`.
+- Its image is a sample-sharing service's list headed "Communicating Files (143)" for that address, with shell scripts scanned on 24 and 25 December.
+- Neither MD5 is the MD5 of a file I hold. I compared them with both bot files and one download script. So the post describes samples I do not have.
+
+**[@CtrlAlt8080](https://x.com/CtrlAlt8080), a thread posted by 25 December 2026.** Every statement in this list is that author's; I have not verified any of it and did not look at the wallets.
+
+- The thread opens: "We followed $10 in a new Linux worm's wallet and landed in a year of EtherRAT cases."
+- It describes the malware in these words: "chainbot steals keys and takes orders from an Ethereum contract."
+- The author says the $10 pays the wallet's transaction fees, and that it came from a wallet "that emptied 112 others on Dec 12 and 13, 102 of them with EtherRAT-type contracts."
+- The author says 26 of that group's contracts were already in reports by 15 publishers, and that without the one wallet those cases "fall into at least 6 separate groups."
+- The thread's first image shows that wallet paying chainbot's wallet on 24 December.
+
+Both posts contain things this report does not: other samples, the sample-sharing listing and the funding trace. What this report adds is the reading of the two files and of the two registries.
+
+### How chainbot relates to the earlier mechanism
+
 chainbot follows Smargaft's pattern, a bot reading a contract through public gateways, and Aeternum's restriction of updates to an admin. What it adds to that pattern is the content of the entry: a whole versioned configuration, with exploits, scan ranges and a bot update alongside the control URLs.
 
 ## 9. Method and limits
@@ -299,4 +322,4 @@ chainbot follows Smargaft's pattern, a bot reading a contract through public gat
 - Neither file was run. Sections 2, 3, 5 and 6 are function names and text, plus a disassembly of the function that builds the first file's default configuration, cross-references from strings to the functions that use them in the first file, and a trace of the download handler and of every call that looks up the running file's path in both files.
 - One architecture.
 - Exact counts, times and per-request script tags are omitted.
-- Web searches found no report of this malware: on 26 December 2026 for the family name, the first file's hash, the first server's address and the contract name, and on 28 December for the second file's hash, the second server's address and the four chain addresses. I did not check sample-sharing services.
+- My searches for earlier reports failed. Web searches on 26 December 2026 (the family name, the first file's hash, the first server's address, the contract name) and on 28 December (the second file's hash, the second server's address, the four chain addresses) returned nothing, and revisions 1 to 4 concluded from that that there was no public report. There were two, on X (section 8). A web search covers indexed pages and does not see posts there; I did not search X or any sample-sharing service. There may be other reports I have not found.

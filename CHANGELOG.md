@@ -2,6 +2,7 @@
 
 Corrections and additions to the chainbot report, newest first.
 
+- **Revision 5 (2026-12-28).** *Corrected:* revisions 1 to 4 said "I found no public report of this malware". Two researchers had posted about it on X before this report: @suyog41 and @CtrlAlt8080. My web searches did not see their posts. The summary, section 8 and the method section now credit both and say what my searches covered. *Added:* the two MD5 values from the first post, which match neither file I hold.
 - **Revision 4 (2026-12-28).** *Clarified:* the trace of the download handler covers both files; the method section had said the first only. *Added:* that the build a server runs need not be the one it hands out; the `?arch=` form of the download path; the response header the handler sets.
 - **Revision 3 (2026-12-28).** Corrections after a second outside review.
   - *Withdrawn:* that a control server hands new victims a copy of its own running file. The report inferred it from a call that returns the running file's path. Tracing that call shows only bot-side code uses it, to install and update itself. The server's download handler reads a bot file from the server's storage, and in the second file picks it by processor architecture.
