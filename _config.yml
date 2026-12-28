@@ -1,0 +1,15 @@
+# GitHub Pages metadata for jekyll-seo-tag.
+# This only supplies share-preview metadata (description + image / large card).
+# It does NOT set a theme or layout, so the default GitHub Pages rendering of README.md is unchanged.
+
+description: >-
+  chainbot, a Go exploit bot captured in two builds in December 2026: one file is bot, control
+  server and panel, and its configuration is published in a smart contract on Ethereum. With
+  module and CVE lists, indicators and a YARA rule.
+
+# Default social-preview image for every page (the generated card at the repo root).
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: https://its-pickle-rickk.github.io/Chainbot/card.png
