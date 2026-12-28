@@ -1,6 +1,6 @@
 # chainbot: a Go exploit bot with its configuration published on Ethereum
 
-*[@its_pickle_rickk](https://infosec.exchange/@its_pickle_rickk) · Phoenix A honeypot project · captured 2026-12-24 and 2026-12-27 · published 2026-12-28 · revision 2 (2026-12-28), see [CHANGELOG.md](CHANGELOG.md)*
+*[@its_pickle_rickk](https://infosec.exchange/@its_pickle_rickk) · Phoenix A honeypot project · captured 2026-12-24 and 2026-12-27 · published 2026-12-28 · revision 3 (2026-12-28), see [CHANGELOG.md](CHANGELOG.md)*
 
 chainbot is a Linux program written in Go. One file is the bot, the control server, the operator's web panel and the operator's command-line tool. My honeypots captured two builds three days apart, from two servers. The first has 28 exploit modules, for 23 products. The second has 301. Each polls its own smart contract on Ethereum for a signed configuration. When I read the two contracts, on 27 and 28 December 2026, both were publishing one.
 
@@ -9,10 +9,10 @@ Evidence labels: *(sensor)* what my honeypots recorded; *(static)* function name
 ## TL;DR
 
 - **Two builds in three days.** The file captured on 24 December has 28 exploit modules and names 32 CVE identifiers. The file captured on 27 December has 301 and names 269. Every module and identifier in the first is in the second. *(static)*
-- **One file, four roles:** bot, control server, web panel titled "chainbot panel", and a command-line tool that deploys the contract and publishes to it. The control server hands new victims a copy of its own running file. *(static)*
+- **One file, four roles:** bot, control server, web panel titled "chainbot panel", and a command-line tool that deploys the contract and publishes to it. *(static)*
 - **The configuration is on a public blockchain.** Each file polls a contract the code calls `C2Registry` through eight public Ethereum gateways, and its polling function checks the signature on a configuration against an owner address. *(static)*
 - **Both contracts are live.** The one named in the first file was created on 24 December 2026 and the one in the second on 25 December. When I read them on 27 and 28 December, each was publishing a configuration with one control URL, 306 exploit entries, 120 address ranges and 171 ports to scan. *(chain)*
-- **The control server moved.** The first server stopped delivering to my honeypots on 25 December. On 27 December exploit requests named a second server, and both contracts listed the second server and not the first. The second contract's owner has sent no transaction since 25 December. I did not observe how machines already running the bot learned the new address. *(sensor, chain)*
+- **The control server moved.** The first server stopped delivering to my honeypots on 25 December. On 27 December exploit requests named a second server, and both contracts listed the second server and not the first. If only its owner can change the second contract, the second server was in its configuration by 25 December, two days before my honeypots first saw it (section 4). I did not observe how machines already running the bot learned the new address. *(sensor, chain)*
 - **The identifiers are recent.** 263 of the second file's 269 identifiers have a published CVE record. 155 are from 2026, and the newest record was published on 23 December 2026, four days before I captured the file. *(static, public)*
 - **Taking control servers from a blockchain is not new.** It has been reported since 2019, and with smart contracts since 2024 (section 8). *(public)*
 - **I found no public report of this malware.** Web searches on 26 and 28 December 2026 for its name, files, servers and contracts found none. I did not check sample-sharing services. *(public)*
@@ -64,7 +64,7 @@ Both have the Go module path `chainbot/internal/` and run in four ways:
 - **Web panel.** Routes under `/api/panel/` for login, statistics, command history, configuration and sending commands. The page title is `chainbot panel`. Shodan's crawl of port 80 on the first server recorded that title on 25 December 2026. *(scan)*
 - **Command-line tool.** Subcommands named for generating a key, deploying the contract and publishing to it.
 
-The server generates a download script per request, each with its own tag, and serves the bot at `/api/bin`. The files contain Go's `os.Executable` call and the panel's own update command fetches `/api/bin`, so a server hands out the file it is running.
+The server generates a download script per request, each with its own tag, and serves the bot at `/api/bin`. The handler behind that path reads a bot file from the server's storage and sends it with its SHA-256 in a response header. In the second file the handler picks the file by processor architecture. The server does not hand out its own running program: the only code that looks up the running file's path is on the bot side, where the bot installs and updates itself.
 
 The script captured on 27 December starts the bot with a tag, the server's own URL and a role *(sensor)*:
 
@@ -296,7 +296,7 @@ chainbot follows Smargaft's pattern, a bot reading a contract through public gat
 
 - My honeypots' automated fetcher downloaded the download scripts and the bot from the first control server on 24 and 25 December 2026, and from the second on 27 December. Nothing else of mine contacted either: no panel login and no bot connection. The panel title is from a third party's crawl.
 - On 27 and 28 December 2026 I read the state of four addresses on the public Ethereum chain through a public gateway: account code, transaction count, balance, each contract's `latest()` and `owner()` functions, and the block times of some of the owners' transactions. Nothing was written, and no transaction was decoded.
-- Neither file was run. Sections 2, 3, 5 and 6 are function names and text, plus, in the first file, a disassembly of the function that builds the default configuration and cross-references from strings to the functions that use them.
+- Neither file was run. Sections 2, 3, 5 and 6 are function names and text, plus, in the first file, a disassembly of the function that builds the default configuration and cross-references from strings and calls to the functions that use them.
 - One architecture.
 - Exact counts, times and per-request script tags are omitted.
 - Web searches found no report of this malware: on 26 December 2026 for the family name, the first file's hash, the first server's address and the contract name, and on 28 December for the second file's hash, the second server's address and the four chain addresses. I did not check sample-sharing services.

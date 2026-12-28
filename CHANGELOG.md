@@ -2,6 +2,9 @@
 
 Corrections and additions to the chainbot report, newest first.
 
+- **Revision 3 (2026-12-28).** Corrections after a second outside review.
+  - *Withdrawn:* that a control server hands new victims a copy of its own running file. The report inferred it from a call that returns the running file's path. Tracing that call shows only bot-side code uses it, to install and update itself. The server's download handler reads a bot file from the server's storage, and in the second file picks it by processor architecture.
+  - *Clarified:* the summary now says why the date of the second contract owner's last transaction matters.
 - **Revision 2 (2026-12-28).** Corrections after an outside review.
   - *Corrected:* the summary said the machines that attacked my honeypots got the second server's address from the download script. That was backwards. Their exploit requests carried the address; the script passes it to a newly installed bot. How those machines learned it was not observed, and the sentence is removed.
   - *Corrected:* the report said the bot accepts a configuration only if the owner's signature checks and the version number is higher, citing text that belongs to the operator's publish tool. Tracing the strings in the first file shows the bot's polling function has its own signature check, and that "version must increase" is in the publish tool. The report now cites the bot's own strings and no longer says the bot refuses an older version.
