@@ -5,6 +5,9 @@
 # Same as the report's own heading, so the page shows one top-level heading.
 title: "chainbot: a Go exploit bot with its configuration published on Ethereum"
 
+# Short second half of the browser tab title on the main page.
+tagline: "Honeypot threat intelligence"
+
 description: >-
   chainbot, a Go exploit bot captured in two builds in December 2026: one file is bot, control
   server and panel, and its configuration is published in a smart contract on Ethereum. With
