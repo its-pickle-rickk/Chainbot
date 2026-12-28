@@ -1,8 +1,8 @@
 # chainbot: CVE identifiers named in the file captured 27 Dec 2026
 
-Identifier strings read from the file, with what the public CVE record gave for each on 27 December 2026. An identifier in a file does not show a working exploit. Three placeholder strings are left out.
+Identifier strings read from the file, with what the public CVE record gave for each on 27 December 2026. The catalogue column was checked against CISA's catalogue as released on 23 December 2026. An identifier in a file does not show a working exploit. Three placeholder strings are left out.
 
-| Identifier | Product per the CVE record | Record published | Listed in CISA KEV per the record | Also in the 24 Dec file |
+| Identifier | Product per the CVE record | Record published | In CISA's Known Exploited Vulnerabilities catalogue | Also in the 24 Dec file |
 |---|---|---|---|---|
 | CVE-2004-2687 | not given in the record | 2007-09-23 | no | no |
 | CVE-2010-0862 | not given in the record | 2010-04-13 | no | no |
@@ -30,7 +30,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2021-27137 | DD-WRT DD-WRT | 2026-07-16 | yes | no |
 | CVE-2021-29441 | alibaba nacos | 2021-04-27 | no | no |
 | CVE-2021-31781 | no record found | | | no |
-| CVE-2021-33044 | Some Dahua IP Camera, Video Intercom, PTZ Dome Camera, Thermal Camera devices | 2021-09-15 | no | no |
+| CVE-2021-33044 | Some Dahua IP Camera, Video Intercom, PTZ Dome Camera, Thermal Camera devices | 2021-09-15 | yes | no |
 | CVE-2021-36260 | not given in the record | 2021-09-22 | yes | no |
 | CVE-2021-41192 | getredash redash | 2021-11-23 | no | no |
 | CVE-2021-41773 | Apache Software Foundation Apache HTTP Server | 2021-10-05 | yes | yes |
@@ -38,7 +38,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2021-44521 | Apache Software Foundation Apache Cassandra | 2022-02-11 | no | no |
 | CVE-2022-0543 | Debian redis | 2022-02-18 | yes | no |
 | CVE-2022-1388 | F5 BIG-IP | 2022-05-05 | yes | no |
-| CVE-2022-3236 | Sophos Sophos Firewall | 2022-09-23 | no | no |
+| CVE-2022-3236 | Sophos Sophos Firewall | 2022-09-23 | yes | no |
 | CVE-2022-21647 | codeigniter4 CodeIgniter4 | 2022-01-04 | no | no |
 | CVE-2022-22947 | Spring Cloud Gateway | 2022-03-03 | yes | no |
 | CVE-2022-22965 | Spring Framework | 2022-04-01 | yes | yes |
@@ -69,7 +69,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2024-1708 | ConnectWise ScreenConnect | 2024-02-21 | yes | no |
 | CVE-2024-1709 | ConnectWise ScreenConnect | 2024-02-21 | yes | no |
 | CVE-2024-3400 | Palo Alto Networks PAN-OS | 2024-04-12 | yes | yes |
-| CVE-2024-10441 | Synology DiskStation Manager (DSM) | 2025-03-19 | no | no |
+| CVE-2024-10441 | Synology DiskStation Manager (DSM) | 2025-03-19 | yes | no |
 | CVE-2024-11734 | Keycloak (org.keycloak:keycloak-quarkus-server) | 2025-01-14 | no | no |
 | CVE-2024-21591 | Juniper Networks Junos OS | 2024-01-12 | no | no |
 | CVE-2024-21887 | Ivanti ICS | 2024-01-12 | yes | no |
@@ -94,7 +94,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2025-9074 | Docker Docker Desktop | 2025-08-20 | no | no |
 | CVE-2025-9242 | WatchGuard Fireware OS | 2025-09-17 | yes | no |
 | CVE-2025-10547 | DrayTek Corporation Vigor1000B | 2025-10-03 | no | no |
-| CVE-2025-14847 | MongoDB Inc. MongoDB Server | 2025-12-19 | no | no |
+| CVE-2025-14847 | MongoDB Inc. MongoDB Server | 2025-12-19 | yes | no |
 | CVE-2025-21490 | Oracle Corporation MySQL Server | 2025-01-21 | no | no |
 | CVE-2025-25034 | SugarCRM SugarCRM | 2025-06-20 | no | no |
 | CVE-2025-27817 | Apache Software Foundation Apache Kafka Client | 2025-06-10 | no | no |
@@ -107,25 +107,25 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2025-49844 | redis redis | 2025-10-03 | no | no |
 | CVE-2025-50979 | not given in the record | 2025-08-27 | no | no |
 | CVE-2025-52906 | TOTOLINK X6000R | 2025-09-24 | no | no |
-| CVE-2025-54068 | livewire livewire | 2025-07-17 | no | no |
+| CVE-2025-54068 | livewire livewire | 2025-07-17 | yes | no |
 | CVE-2025-54336 | not given in the record | 2025-08-19 | no | no |
-| CVE-2025-55182 | Meta react-server-dom-webpack | 2025-12-03 | no | no |
+| CVE-2025-55182 | Meta react-server-dom-webpack | 2025-12-03 | yes | no |
 | CVE-2025-55746 | directus directus | 2025-08-20 | no | no |
 | CVE-2025-60012 | Apache Software Foundation Apache Livy | 2026-03-13 | no | no |
 | CVE-2025-62381 | ciscoheat sveltekit-superforms | 2025-10-15 | no | no |
-| CVE-2025-62593 | ray-project ray | 2025-11-26 | no | no |
+| CVE-2025-62593 | ray-project ray | 2025-11-26 | yes | no |
 | CVE-2025-62847 | QNAP Systems Inc. QTS | 2025-12-16 | no | no |
 | CVE-2025-66178 | Fortinet FortiWeb | 2026-03-10 | no | no |
 | CVE-2025-67886 | not given in the record | 2026-05-08 | no | no |
 | CVE-2025-71281 | XenForo XenForo | 2026-04-01 | no | no |
-| CVE-2026-1281 | Ivanti Endpoint Manager Mobile | 2026-01-29 | no | yes |
+| CVE-2026-1281 | Ivanti Endpoint Manager Mobile | 2026-01-29 | yes | yes |
 | CVE-2026-4404 | Harbor Harbor | 2026-03-23 | no | no |
 | CVE-2026-4631 | Cockpit | 2026-04-07 | no | no |
 | CVE-2026-9198 | IBM Langflow OSS | 2026-07-17 | yes | yes |
 | CVE-2026-9254 | TP-Link Systems Inc. Archer BE800 V1 | 2026-08-24 | no | no |
-| CVE-2026-10520 | ivanti Sentry | 2026-06-09 | no | yes |
+| CVE-2026-10520 | ivanti Sentry | 2026-06-09 | yes | yes |
 | CVE-2026-10802 | keystonejs keystone | 2026-06-04 | no | no |
-| CVE-2026-21589 | Atlassian Bamboo Data Center | 2026-10-05 | no | no |
+| CVE-2026-21589 | Atlassian Bamboo Data Center | 2026-10-05 | yes | no |
 | CVE-2026-21858 | n8n-io n8n | 2026-01-07 | no | no |
 | CVE-2026-21881 | kanboard kanboard | 2026-01-08 | no | no |
 | CVE-2026-22599 | strapi strapi | 2026-05-14 | no | no |
@@ -139,9 +139,9 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2026-27886 | strapi strapi | 2026-05-14 | no | no |
 | CVE-2026-27975 | ajenti ajenti | 2026-02-26 | no | no |
 | CVE-2026-29059 | windmill-labs windmill | 2026-03-06 | no | no |
-| CVE-2026-33017 | langflow-ai langflow | 2026-03-20 | no | yes |
+| CVE-2026-33017 | langflow-ai langflow | 2026-03-20 | yes | yes |
 | CVE-2026-33656 | espocrm espocrm | 2026-04-22 | no | no |
-| CVE-2026-34486 | Apache Software Foundation Apache Tomcat | 2026-04-09 | no | no |
+| CVE-2026-34486 | Apache Software Foundation Apache Tomcat | 2026-04-09 | yes | no |
 | CVE-2026-34908 | Ubiquiti Inc UniFi OS Server | 2026-05-22 | yes | no |
 | CVE-2026-34910 | Ubiquiti Inc UniFi OS Server | 2026-05-22 | yes | no |
 | CVE-2026-35301 | Oracle Corporation WebLogic Server | 2026-06-16 | no | no |
@@ -158,9 +158,9 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2026-45689 | RocketChat Rocket.Chat | 2026-06-24 | no | no |
 | CVE-2026-45829 | Chroma ChromaDB | 2026-05-18 | no | no |
 | CVE-2026-46442 | FlowiseAI Flowise | 2026-06-08 | no | no |
-| CVE-2026-48282 | Adobe ColdFusion 2025 | 2026-06-30 | no | no |
+| CVE-2026-48282 | Adobe ColdFusion 2025 | 2026-06-30 | yes | no |
 | CVE-2026-48744 | saleor saleor | 2026-08-18 | no | no |
-| CVE-2026-48908 | joomshaper.net SP Page Builder extension for Joomla | 2026-06-20 | no | no |
+| CVE-2026-48908 | joomshaper.net SP Page Builder extension for Joomla | 2026-06-20 | yes | no |
 | CVE-2026-49119 | gradio-app gradio | 2026-07-01 | no | no |
 | CVE-2026-49443 | goauthentik authentik | 2026-06-02 | no | no |
 | CVE-2026-52813 | gogs gogs | 2026-06-24 | no | no |
@@ -170,7 +170,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2026-59497 | no record found | | | no |
 | CVE-2026-59774 | Gitea Gitea | 2026-10-14 | no | no |
 | CVE-2026-59955 | apolloconfig apollo | 2026-07-15 | no | no |
-| CVE-2026-63030 | WordPress WordPress | 2026-07-17 | no | no |
+| CVE-2026-63030 | WordPress WordPress | 2026-07-17 | yes | no |
 | CVE-2026-63077 | JetBrains TeamCity | 2026-07-27 | yes | no |
 | CVE-2026-63421 | keystonejs keystone | 2026-08-21 | no | no |
 | CVE-2026-65182 | Apache Software Foundation Apache Tomcat | 2026-08-25 | no | no |
@@ -181,7 +181,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2026-69098 | Cinnamon kotaemon | 2026-08-04 | no | no |
 | CVE-2026-71320 | nuxt nuxt | 2026-08-05 | no | no |
 | CVE-2026-71550 | SuiteCRM SuiteCRM | 2026-11-05 | no | no |
-| CVE-2026-73570 | Zimbra Collaboration | 2026-08-13 | no | no |
+| CVE-2026-73570 | Zimbra Collaboration | 2026-08-13 | yes | no |
 | CVE-2026-75650 | Adobe Adobe Commerce | 2026-09-07 | yes | no |
 | CVE-2026-80428 | ILIAS-eLearning e.V. ILIAS | 2026-08-26 | no | no |
 | CVE-2026-82329 | jfrog artifactory | 2026-08-28 | yes | no |
@@ -210,7 +210,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2026-109619 | PHP Group PHP | 2026-10-21 | yes | no |
 | CVE-2026-110003 | Azul Payara Payara Server | 2026-11-12 | no | no |
 | CVE-2026-110447 | Collabora Collabora Online - Built-in CODE Server | 2026-10-14 | yes | no |
-| CVE-2026-111497 | Google Brotli | 2026-10-22 | no | no |
+| CVE-2026-111497 | Google Brotli | 2026-10-22 | yes | no |
 | CVE-2026-111590 | Harbor Harbor | 2026-10-26 | no | no |
 | CVE-2026-112291 | Flarum Extension Manager | 2026-10-19 | no | no |
 | CVE-2026-113466 | MinIO | 2026-10-20 | no | no |
@@ -222,7 +222,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2026-119145 | frappe frappe | 2026-10-29 | no | no |
 | CVE-2026-119409 | opnsense core | 2026-10-30 | no | no |
 | CVE-2026-119552 | louislam uptime-kuma | 2026-10-30 | no | no |
-| CVE-2026-120705 | geoserver geoserver | 2026-11-30 | no | yes |
+| CVE-2026-120705 | geoserver geoserver | 2026-11-30 | yes | yes |
 | CVE-2026-123135 | langgenius dify | 2026-11-05 | no | no |
 | CVE-2026-123270 | Redpanda Data Connect | 2026-11-09 | no | no |
 | CVE-2026-124032 | no record found | | | no |
@@ -233,29 +233,29 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2026-126187 | react react | 2026-11-10 | no | no |
 | CVE-2026-129167 | Seafile SeaDoc | 2026-11-13 | no | no |
 | CVE-2026-129242 | geoserver geoserver | 2026-12-08 | no | yes |
-| CVE-2026-129243 | geoserver geoserver | 2026-11-30 | no | yes |
+| CVE-2026-129243 | geoserver geoserver | 2026-11-30 | yes | yes |
 | CVE-2026-129244 | geoserver geoserver | 2026-12-08 | no | yes |
 | CVE-2026-129245 | geoserver geoserver | 2026-12-08 | no | yes |
 | CVE-2026-130028 | no record found | | | no |
 | CVE-2026-131524 | Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software | 2026-12-16 | yes | no |
 | CVE-2026-132825 | ruby-lang Ruby | 2026-11-19 | no | no |
-| CVE-2026-133323 | Mitel MiCollab | 2026-11-19 | no | yes |
+| CVE-2026-133323 | Mitel MiCollab | 2026-11-19 | yes | yes |
 | CVE-2026-136823 | D-Link R32 | 2026-11-25 | no | no |
 | CVE-2026-136954 | Sonatype Nexus Repository 3 | 2026-12-02 | no | no |
 | CVE-2026-137330 | vBulletin vBulletin | 2026-12-02 | no | no |
 | CVE-2026-138165 | D-Link R15 | 2026-11-29 | no | no |
 | CVE-2026-139990 | glpi-project GLPI | 2026-11-30 | no | no |
-| CVE-2026-140097 | vitejs vite | 2026-11-30 | no | no |
+| CVE-2026-140097 | vitejs vite | 2026-11-30 | yes | no |
 | CVE-2026-140871 | no record found | | | no |
 | CVE-2026-141170 | Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition | 2026-12-11 | no | no |
 | CVE-2026-142119 | OnlyOffice OnlyOffice Workspace | 2026-12-07 | yes | no |
-| CVE-2026-142383 | Fortinet FortiWeb | 2026-12-09 | no | no |
+| CVE-2026-142383 | Fortinet FortiWeb | 2026-12-09 | yes | no |
 | CVE-2026-142621 | Grafana Grafana OSS | 2026-12-22 | no | no |
 | CVE-2026-142691 | Dolibarr Dolibarr ERP CRM | 2026-12-03 | no | no |
 | CVE-2026-144208 | NETGEAR D6400 | 2026-12-08 | no | no |
 | CVE-2026-144233 | rabbitmq rabbitmq-server | 2026-12-03 | no | no |
 | CVE-2026-144441 | MedusaJS Medusa | 2026-12-03 | no | no |
-| CVE-2026-146888 | Mitel MiCollab | 2026-12-18 | no | yes |
+| CVE-2026-146888 | Mitel MiCollab | 2026-12-18 | yes | yes |
 | CVE-2026-147198 | Apache Software Foundation Apache CouchDB | 2026-12-22 | no | no |
 | CVE-2026-147652 | froxlor froxlor | 2026-12-08 | no | no |
 | CVE-2026-149647 | Symfony symfony/psr-http-message-bridge | 2026-12-16 | no | no |
@@ -265,7 +265,7 @@ Identifier strings read from the file, with what the public CVE record gave for 
 | CVE-2026-153349 | Tenda AC6 | 2026-12-16 | no | no |
 | CVE-2026-154158 | DirectAdmin | 2026-12-16 | no | no |
 | CVE-2026-154961 | xwiki xwiki-platform | 2026-12-17 | no | no |
-| CVE-2026-155111 | Mitel MiCollab | 2026-12-18 | no | yes |
+| CVE-2026-155111 | Mitel MiCollab | 2026-12-18 | yes | yes |
 | CVE-2026-155121 | Mitel MiCollab | 2026-12-18 | no | yes |
 | CVE-2026-155290 | brendanheywood moodle-local_cleanurls | 2026-12-18 | no | no |
 | CVE-2026-156462 | Apache Software Foundation Apache APISIX Ingress Controller | 2026-12-23 | no | no |
